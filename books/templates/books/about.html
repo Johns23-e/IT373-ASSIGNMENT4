@@ -1,0 +1,114 @@
+{% extends 'books/base.html' %}
+
+{% block title %}About - Library Universe{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <h1>About Library Universe</h1>
+    <p class="intro">
+        The Library Universe is a gateway to knowledge — a place where stories, wisdom, and imagination 
+        transcend the bounds of space and time. Our mission is to provide a universe of books where every reader 
+        can discover new worlds and ideas that inspire.
+    </p>
+
+    <div class="about-sections">
+        <div class="about-card">
+            <h2>Our Vision</h2>
+            <p>To create an infinite library where knowledge shines like stars in the cosmos.</p>
+        </div>
+        <div class="about-card">
+            <h2>Our Mission</h2>
+            <p>To make learning accessible, engaging, and timeless by connecting people with books that matter.</p>
+        </div>
+        <div class="about-card">
+            <h2>Join Us</h2>
+            <p>Be part of our journey through stories and scholarship. Together, we explore the universe of knowledge.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #eee;
+        font-family: 'Lora', serif;
+    }
+
+    .about-container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    .about-container h1 {
+        font-family: 'Cinzel Decorative', serif;
+        font-size: 2.8rem;
+        margin-bottom: 30px;
+        color: #f1c40f;
+        text-shadow: 0 0 20px rgba(241,196,15,0.8), 0 0 30px rgba(155,89,182,0.6);
+    }
+
+    .intro {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 50px;
+        color: #f0f0f0;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+        text-shadow: 0 0 5px rgba(255,255,255,0.2);
+    }
+
+    .about-sections {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .about-card {
+        background: rgba(255,255,255,0.05);
+        border-radius: 15px;
+        padding: 35px 25px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.6);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        backdrop-filter: blur(8px);
+    }
+
+    .about-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(200,150,255,0.7);
+        background: rgba(255,255,255,0.1);
+    }
+
+    .about-card h2 {
+        font-family: 'Cinzel Decorative', serif;
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        color: #9b59b6;
+        text-shadow: 0 0 10px rgba(155,89,182,0.7);
+    }
+
+    .about-card p {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #eee;
+        text-shadow: 0 0 3px rgba(255,255,255,0.2);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .about-container h1 {
+            font-size: 2.2rem;
+        }
+
+        .intro {
+            font-size: 1rem;
+        }
+
+        .about-card h2 {
+            font-size: 1.3rem;
+        }
+    }
+</style>
+{% endblock %}

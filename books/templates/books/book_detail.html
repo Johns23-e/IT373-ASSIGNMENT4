@@ -1,0 +1,16 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}{{ book.title }} - Library Universe{% endblock %}
+
+{% block content %}
+<div class="book-detail-container">
+    <div class="book-detail-card">
+        <div class="book-detail-story">
+            <h2>Story</h2>
+            <p>{{ book.story }}</p>
+        </div>
+        <!-- rest of template -->
+    </div>
+</div>
+{% endblock %}

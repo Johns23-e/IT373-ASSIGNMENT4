@@ -1,0 +1,171 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Books - Library Universe{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Our Cosmic Collection</h1>
+
+<div class="book-grid">
+    {% for book in books %}
+    <div class="book-card">
+        <div class="book-image">
+            <img src="{{ book.cover.url }}" alt="{{ book.title }}">
+            <div class="image-overlay"></div>
+        </div>
+        <div class="book-info">
+            <h2>{{ book.title }}</h2>
+            <p><strong>Author:</strong> {{ book.author.name }}</p>
+            <p><strong>Published:</strong> {{ book.published }}</p>
+            <p><strong>Categories:</strong> 
+                {% for cat in book.categories.all %}
+                    <span class="category">{{ cat.name }}</span>
+                {% endfor %}
+            </p>
+            <a href="{% url 'book_detail' book.pk %}" class="read-button">Read More</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Lora:wght@400;600&display=swap');
+
+    .page-title {
+        text-align: center;
+        font-family: 'Cinzel Decorative', serif;
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 50px;
+        color: #fff;
+        letter-spacing: 2px;
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.7), 
+                     0 0 35px rgba(255, 255, 255, 0.5);
+    }
+
+    .book-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 35px;
+        padding: 20px;
+        max-width: 1300px;
+        margin: auto;
+    }
+
+    .book-card {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        transition: transform 0.35s ease, box-shadow 0.35s ease, border 0.35s ease;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Lora', serif;
+        border: 1px solid transparent;
+        position: relative;
+    }
+
+    .book-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(155, 89, 182, 0.7);
+        border: 1px solid rgba(200, 150, 255, 0.4);
+    }
+
+    .book-image {
+        width: 100%;
+        height: 320px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .book-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.45s ease;
+        display: block;
+    }
+
+    .book-card:hover .book-image img {
+        transform: scale(1.08);
+    }
+
+    .image-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.5), transparent 70%);
+        opacity: 0.6;
+        transition: opacity 0.3s ease;
+    }
+
+    .book-card:hover .image-overlay {
+        opacity: 0.8;
+    }
+
+    .book-info {
+        padding: 20px;
+        flex-grow: 1;
+        text-align: left;
+    }
+
+    .book-info h2 {
+        font-family: 'Cinzel Decorative', serif;
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+        color: #f1c40f;
+        letter-spacing: 1px;
+        text-shadow: 0 0 12px rgba(241,196,15,0.8);
+    }
+
+    .book-info p {
+        margin: 6px 0;
+        font-size: 1rem;
+        color: #eaeaea;
+        line-height: 1.6;
+        font-family: 'Lora', serif;
+    }
+
+    .category {
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        color: #fff;
+        margin-right: 6px;
+        display: inline-block;
+        margin-top: 5px;
+        font-family: 'Cinzel Decorative', serif;
+        text-shadow: 0 0 6px rgba(0,0,0,0.6);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .read-button {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 25px;
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+        color: #fff;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .read-button:hover {
+        background: linear-gradient(90deg, #2575fc, #6a11cb);
+        box-shadow: 0 0 15px rgba(155, 89, 182, 0.7);
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+        .page-title {
+            font-size: 2.2rem;
+        }
+        .book-info h2 {
+            font-size: 1.2rem;
+        }
+        .book-image {
+            height: 250px;
+        }
+    }
+</style>
+{% endblock %}
