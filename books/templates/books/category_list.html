@@ -1,14 +1,198 @@
 {% extends 'books/base.html' %}
+{% load static %}
 
 {% block title %}Categories - Library Universe{% endblock %}
 
 {% block content %}
-<h1>Categories</h1>
-<div>
-    {% for category in categories %}
-    <div class="card">
-        <h2>{{ category.name }}</h2>
+<div class="categories-container">
+
+    <!-- Page Title -->
+    <h1 class="page-title">Library Categories</h1>
+
+    <!-- Definitions Section -->
+    <div class="definitions">
+        <div class="definition-card">
+            <h3>Love</h3>
+            <p>
+                Love is the profound connection that transcends time and space, weaving hearts together in a shared journey of emotions, empathy, and understanding.
+            </p>
+        </div>
+        <div class="definition-card">
+            <h3>Fantasy</h3>
+            <p>
+                Fantasy is the realm of imagination where reality bends, worlds unfold, and the extraordinary becomes possible, inviting readers to explore beyond the known.
+            </p>
+        </div>
     </div>
-    {% endfor %}
+
 </div>
+
+<!-- Cosmic Particles -->
+<canvas id="cosmic"></canvas>
+
+<style>
+/* --- Full Page Container --- */
+.categories-container {
+    position: relative;
+    padding: 80px 20px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* --- Page Title --- */
+.page-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 60px;
+    color: #ffd966;
+    text-shadow: 0 0 15px #fffacd, 0 0 30px #ffd966;
+}
+
+/* --- Definitions --- */
+.definitions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 60px;
+    z-index: 2;
+}
+
+.definition-card {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 25px;
+    padding: 25px 20px;
+    width: 280px;
+    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.definition-card h3 {
+    font-size: 1.6rem;
+    color: #ffec99;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px #fffacd, 0 0 10px #ffec99;
+}
+
+.definition-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #f8f1e7;
+}
+
+/* Hover effect */
+.definition-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 0 60px rgba(255, 221, 153, 0.8);
+}
+
+/* --- Categories Grid --- */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 35px;
+    max-width: 1200px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+/* Category Card */
+.category-card {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 25px;
+    padding: 35px 25px;
+    box-shadow: 0 8px 40px rgba(255, 255, 255, 0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+}
+
+.category-card h2 {
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #ffd966;
+    text-shadow: 0 0 6px #fffacd, 0 0 10px #ffd966;
+}
+
+/* Hover effect */
+.category-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 70px rgba(255, 221, 153, 0.9);
+    background: rgba(0, 0, 0, 0.65);
+}
+
+/* --- Cosmic Canvas --- */
+#cosmic {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- Responsive Text Scaling --- */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2.2rem;
+        margin-bottom: 40px;
+    }
+    .definition-card {
+        width: 90%;
+        max-width: 320px;
+    }
+}
+</style>
+
+<script>
+// Cosmic particle effect
+const canvas = document.getElementById('cosmic');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Create stars
+for (let i = 0; i < 150; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5,
+        dx: (Math.random() - 0.5) * 0.2,
+        dy: (Math.random() - 0.5) * 0.2
+    });
+}
+
+// Draw stars
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+        star.x += star.dx;
+        star.y += star.dy;
+
+        if(star.x < 0 || star.x > canvas.width) star.dx = -star.dx;
+        if(star.y < 0 || star.y > canvas.height) star.dy = -star.dy;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
 {% endblock %}
